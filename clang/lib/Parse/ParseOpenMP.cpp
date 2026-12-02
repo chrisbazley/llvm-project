@@ -622,7 +622,9 @@ class FNContextRAII final {
 
 public:
   FNContextRAII(Parser &P, Parser::DeclGroupPtrTy Ptr) : P(P), Scopes(P) {
-    Decl *D = *Ptr.get().begin();
+    DeclGroupRef Group = Ptr.get();
+    Decl *D = Group.isSingleDecl() ? Group.getSingleDecl()
+                                   : Group.getDeclGroup()[0];
     NamedDecl *ND = dyn_cast<NamedDecl>(D);
     RecordDecl *RD = dyn_cast_or_null<RecordDecl>(D->getDeclContext());
     Sema &Actions = P.getActions();
