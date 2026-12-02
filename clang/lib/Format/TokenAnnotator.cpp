@@ -2846,9 +2846,10 @@ private:
 
     // Functions which end with decorations like volatile, noexcept are unlikely
     // to be casts.
-    if (AfterRParen->isOneOf(tok::kw_noexcept, tok::kw_volatile, tok::kw__Optional, tok::kw_const,
-                             tok::kw_requires, tok::kw_throw, tok::arrow,
-                             Keywords.kw_override, Keywords.kw_final) ||
+    if (AfterRParen->isOneOf(tok::kw_noexcept, tok::kw_volatile,
+                             tok::kw__Optional, tok::kw_const, tok::kw_requires,
+                             tok::kw_throw, tok::arrow, Keywords.kw_override,
+                             Keywords.kw_final) ||
         isCppAttribute(IsCpp, *AfterRParen)) {
       return false;
     }
@@ -5002,7 +5003,8 @@ bool TokenAnnotator::spaceRequiredBetween(const AnnotatedLine &Line,
     if (Previous) {
       if (Previous->endsSequence(tok::kw_operator))
         return Style.PointerAlignment != FormatStyle::PAS_Left;
-      if (Previous->isOneOf(tok::kw_const, tok::kw_volatile, tok::kw__Optional)) {
+      if (Previous->isOneOf(tok::kw_const, tok::kw_volatile,
+                            tok::kw__Optional)) {
         return (Style.PointerAlignment != FormatStyle::PAS_Left) ||
                (Style.SpaceAroundPointerQualifiers ==
                 FormatStyle::SAPQ_After) ||
