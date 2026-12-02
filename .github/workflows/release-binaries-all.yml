@@ -124,4 +124,3 @@ jobs:
               --title "$TAG"
           fi
           gh release upload "$TAG" release-assets/* --clobber
-          

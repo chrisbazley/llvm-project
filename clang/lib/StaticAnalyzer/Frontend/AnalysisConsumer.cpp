@@ -430,18 +430,7 @@ void AnalysisConsumer::storeTopLevelDecls(DeclGroupRef DG) {
 
 static bool hasNullableParameter(const FunctionDecl *FD) {
   return llvm::any_of(FD->parameters(), [](const ParmVarDecl *P) {
-    QualType T = P->getType();
-
-    // _Optional T *
-    if (const auto *PT = T->getAs<PointerType>())
-      if (PT->getPointeeType().isOptionalQualified())
-        return true;
-
-    // T * _Nullable
-    if (std::optional<NullabilityKind> NK = T->getNullability())
-      return *NK == NullabilityKind::Nullable;
-
-    return false;
+    return P->getType().getNullability() == NullabilityKind::Nullable;
   });
 }
 
@@ -830,7 +819,7 @@ void AnalysisConsumer::RunPathSensitiveChecks(Decl *D,
     ExprEngineStartTime = ExprEngineTimer->getTotalTime();
     ExprEngineTimer->startTimer();
   }
-  Eng.ExecuteWorkList(Mgr->getAnalysisDeclContextManager().getStackFrame(D),
+  Eng.ExecuteWorkList(Mgr->getAnalysisDeclContextManager().getTopStackFrame(D),
                       Mgr->options.MaxNodesPerTopLevelFunction);
   if (ExprEngineTimer) {
     ExprEngineTimer->stopTimer();

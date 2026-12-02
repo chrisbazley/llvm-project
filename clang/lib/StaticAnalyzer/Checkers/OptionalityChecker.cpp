@@ -136,7 +136,7 @@ ExplodedNode *OptionalityChecker::getNodeIfBug(CheckerContext &C,
     return nullptr;
 
   ProgramStateRef State = C.getState();
-  SVal Val = State->getSVal(SrcE, C.getLocationContext());
+  SVal Val = C.getSVal(SrcE);
 
   // A generalised lvalue is a reference to an object or function
   if (SrcE->isGLValue()) {
@@ -207,7 +207,7 @@ void OptionalityChecker::verifyCall(CheckerContext &C,
     return;
 
   ProgramStateRef State = C.getState();
-  SVal Val = State->getSVal(Callee, C.getLocationContext());
+  SVal Val = C.getSVal(Callee);
 
   auto DefOrUnknown = Val.getAs<DefinedOrUnknownSVal>();
   if (!DefOrUnknown)
